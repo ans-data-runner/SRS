@@ -196,13 +196,11 @@ BEGIN
 
     END TRY
     BEGIN CATCH
-        DECLARE @ErrMsg   NVARCHAR(4000) = ERROR_MESSAGE();
-        DECLARE @ErrLine  INT            = ERROR_LINE();
-        DECLARE @ErrProc  NVARCHAR(200)  = ERROR_PROCEDURE();
+        DECLARE @ErrMsg NVARCHAR(4000) = ERROR_MESSAGE();
+        DECLARE @ErrNum INT            = ERROR_NUMBER();
 
         PRINT 'Error building DimAgeGroup: ' + @ErrMsg
-              + ' (Procedure: ' + ISNULL(@ErrProc, 'N/A')
-              + ', Line: ' + CAST(@ErrLine AS VARCHAR(10)) + ')';
+              + ' (Error Number: ' + CAST(@ErrNum AS VARCHAR(10)) + ')';
 
         THROW;
     END CATCH
